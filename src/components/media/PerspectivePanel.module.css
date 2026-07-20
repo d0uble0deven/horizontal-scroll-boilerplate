@@ -1,0 +1,17 @@
+.panel {
+  position: absolute;
+  left: var(--panel-x);
+  top: var(--panel-y);
+  width: var(--panel-width);
+  transform: translate(-50%, -50%) rotate(var(--panel-rotate));
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* Vertical layout: panels flow in-document, keeping only their tilt. */
+:global([data-layout='vertical']) .panel {
+  position: static;
+  width: min(100%, 420px);
+  margin: 12px auto;
+  transform: rotate(var(--panel-rotate));
+}

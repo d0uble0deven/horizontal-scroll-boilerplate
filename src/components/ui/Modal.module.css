@@ -1,0 +1,62 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: var(--scene-pad);
+  background: rgb(16 16 20 / 65%);
+  backdrop-filter: blur(6px);
+  animation: backdrop-in 0.3s ease-out;
+}
+
+.panel {
+  position: relative;
+  width: min(720px, 100%);
+  max-height: min(84vh, 100%);
+  overflow-y: auto;
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: var(--frame-radius);
+  background: var(--color-paper);
+  color: var(--color-text-on-light);
+  box-shadow: 0 40px 90px rgb(0 0 0 / 55%);
+  animation: panel-in 0.35s var(--ease-out-soft);
+}
+
+.close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid currentcolor;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+@media (hover: hover) {
+  .close:hover {
+    color: var(--color-accent-pink);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .panel {
+    animation: none;
+  }
+}

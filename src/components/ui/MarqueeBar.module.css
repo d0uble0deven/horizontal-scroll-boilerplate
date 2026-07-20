@@ -1,0 +1,46 @@
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--marquee-height);
+  z-index: var(--z-marquee);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease-out-soft);
+}
+
+:global(body[data-finale]) .bar {
+  opacity: 0;
+}
+
+.track {
+  display: flex;
+  white-space: nowrap;
+  width: max-content;
+  /* Halves are identical (chunks repeat), so -50% loops seamlessly. */
+  animation: scroll-loop 36s linear infinite;
+}
+
+@keyframes scroll-loop {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}
+
+.chunk {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 0.12em;
+  color: var(--color-accent-pink);
+  text-shadow: 0 1px 6px rgb(0 0 0 / 40%);
+}

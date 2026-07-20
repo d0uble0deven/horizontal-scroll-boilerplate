@@ -1,0 +1,68 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loading);
+  /* Purely visual — the keyvisual beneath owns interaction once ready. */
+  pointer-events: none;
+}
+
+/* Inset black panel; the keyvisual peeks around the edges like the
+   reference's collage border. */
+.panel {
+  position: absolute;
+  inset: clamp(16px, 3vw, 42px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  background: var(--color-ink);
+  color: var(--color-text-on-dark);
+  transition:
+    transform 0.6s var(--ease-out-soft),
+    opacity 0.6s var(--ease-out-soft);
+}
+
+.overlay[data-state='done'] .panel {
+  transform: scale(0.94);
+  opacity: 0;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  line-height: 1;
+}
+
+.subtitle {
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+}
+
+.track {
+  width: min(420px, 44vw);
+  height: 8px;
+  border: 1px solid currentcolor;
+  border-radius: 1px;
+  margin-top: 0.6rem;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: currentcolor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .fill {
+    transition: none;
+  }
+}

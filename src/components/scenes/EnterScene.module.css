@@ -1,0 +1,133 @@
+.keyvisual {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-keyvisual);
+  overflow: hidden;
+  background: var(--color-ink);
+}
+
+@media (hover: hover) {
+  .keyvisual {
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 639px) {
+  .statement {
+    left: 20px;
+    right: 20px;
+    bottom: calc(var(--marquee-height) + 16px);
+    max-width: none;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .wordmarkBlock {
+    width: 88vw;
+  }
+
+  .enter {
+    left: 50%;
+    top: auto;
+    bottom: 24vh;
+    transform: translateX(-50%);
+  }
+}
+
+.lightLayer,
+.darkLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.layerArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Flashlight reveal: the dark layer shows only inside a soft circle.
+   Static center for now — phase 4 drives --mask-x/--mask-y from the cursor. */
+.darkLayer {
+  --mask-x: 50%;
+  --mask-y: 42%;
+  --mask-radius: clamp(220px, 24vw, 320px);
+  mask-image: radial-gradient(
+    circle var(--mask-radius) at var(--mask-x) var(--mask-y),
+    #000 0 55%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle var(--mask-radius) at var(--mask-x) var(--mask-y),
+    #000 0 55%,
+    transparent 100%
+  );
+}
+
+.statement {
+  position: absolute;
+  left: var(--scene-pad);
+  bottom: calc(var(--scene-pad) + var(--marquee-height));
+  max-width: 34ch;
+  font-weight: 700;
+  color: var(--color-text-on-dark);
+  text-shadow: 0 1px 8px rgb(0 0 0 / 55%);
+}
+
+.statementLine {
+  display: block;
+}
+
+.wordmarkBlock {
+  position: absolute;
+  left: 50%;
+  top: var(--mask-y);
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: var(--color-text-on-dark);
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.subtitle {
+  margin-top: 0.6rem;
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+}
+
+.rule {
+  margin-top: 1rem;
+  height: 6px;
+  border: 1px solid var(--color-text-on-dark);
+  border-radius: 1px;
+}
+
+.enter {
+  position: absolute;
+  left: 62%;
+  top: 58%;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  color: var(--color-text-on-dark);
+  text-shadow: 0 2px 12px rgb(0 0 0 / 60%);
+}
+
+@media (hover: hover) {
+  .enter:hover {
+    color: var(--color-accent-pink);
+  }
+}

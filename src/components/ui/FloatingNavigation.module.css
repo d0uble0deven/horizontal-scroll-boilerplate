@@ -1,0 +1,61 @@
+.nav {
+  position: fixed;
+  left: calc(var(--rail-width) + 8px);
+  top: 24px;
+  z-index: var(--z-nav);
+  transition: opacity 0.5s var(--ease-out-soft);
+}
+
+:global(body[data-finale]) .nav {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pill {
+  /* Hidden at rest; GSAP staggers autoAlpha/x, reduced-motion uses the
+     media query below. */
+  opacity: 0;
+  visibility: hidden;
+  padding: 10px 26px;
+  border-radius: var(--pill-radius);
+  border: 1.5px solid rgb(245 245 247 / 75%);
+  background: rgb(16 16 20 / 45%);
+  backdrop-filter: blur(8px);
+  color: var(--color-text-on-dark);
+  font-family: var(--font-pixel);
+  font-size: var(--text-small);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.pill[data-active='true'] {
+  background: var(--color-text-on-dark);
+  color: var(--color-ink);
+}
+
+@media (hover: hover) {
+  .pill:hover {
+    border-color: var(--color-accent-pink);
+    color: var(--color-accent-pink);
+  }
+
+  .pill[data-active='true']:hover {
+    color: var(--color-ink);
+    border-color: rgb(245 245 247 / 75%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav[data-open='true'] .pill {
+    opacity: 1;
+    visibility: visible;
+  }
+}

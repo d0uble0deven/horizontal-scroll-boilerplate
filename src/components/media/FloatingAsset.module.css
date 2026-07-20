@@ -1,0 +1,10 @@
+.asset {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--float-rotate, 0deg));
+  pointer-events: none;
+}
+
+.image {
+  width: 100%;
+  filter: drop-shadow(0 12px 24px rgb(0 0 0 / 35%));
+}

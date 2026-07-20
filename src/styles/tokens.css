@@ -1,0 +1,71 @@
+/* ---------------------------------------------------------------------------
+   Design tokens — horizontal-scroll-boilerplate
+   Neutral placeholder theme. Real brand values swap in here later; components
+   must reference tokens, never raw values.
+--------------------------------------------------------------------------- */
+
+:root {
+  /* Palette ---------------------------------------------------------------*/
+  --color-ink: #101014; /* near-black scene base */
+  --color-ink-soft: #1a1a22;
+  --color-paper: #f4f2ee; /* light card / frame surface */
+  --color-white-scene: #fafafa; /* finale background */
+
+  --color-accent-pink: #ff2f92; /* title scene accent */
+  --color-accent-lime: #b8f52d; /* about scene accent */
+  --color-accent-sky: #4f7dff; /* profile scene accent */
+  --color-royal: #1f2bd6; /* gallery / credit background */
+
+  --color-text-on-dark: #f5f5f7;
+  --color-text-on-light: #16161c;
+  --color-text-dim: #9a9aa6;
+
+  /* Typography ------------------------------------------------------------*/
+  --font-display:
+    'Avenir Next Condensed', 'Arial Narrow', 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-body:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+  --font-pixel: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Oversized display type, tuned to the reference's ~30vh headings */
+  --text-hero: clamp(4.5rem, 13vw, 12rem);
+  --text-heading: clamp(3rem, 9vw, 8.5rem);
+  --text-title: clamp(1.6rem, 3.2vw, 2.6rem);
+  --text-body: clamp(0.95rem, 1.15vw, 1.1rem);
+  --text-small: 0.8rem;
+  --text-micro: 0.65rem;
+
+  /* Z layers (mirrors the reference's stacking order) ----------------------*/
+  --z-background: 1;
+  --z-strip: 2;
+  --z-nav: 3;
+  --z-rail: 4;
+  --z-marquee: 5;
+  --z-progress: 5;
+  --z-modal: 6;
+  --z-keyvisual: 10;
+  --z-loading: 100;
+
+  /* Layout ----------------------------------------------------------------*/
+  --rail-width: 90px;
+  --marquee-height: 52px;
+  --scene-pad: clamp(24px, 4vw, 64px);
+  --frame-radius: 22px;
+  --pill-radius: 999px;
+
+  /* Motion (consumed from phase 2 onward; declared now so CSS can reference
+     a single source of truth) */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-slow: 800ms;
+}
+
+/* Compact chrome on mobile (single 640px breakpoint, like the reference). */
+@media (max-width: 639px) {
+  :root {
+    --rail-width: 64px;
+    --marquee-height: 40px;
+  }
+}

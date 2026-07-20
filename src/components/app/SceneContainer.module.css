@@ -1,0 +1,28 @@
+.viewport {
+  /* In normal flow so ScrollTrigger can pin it; the pin spacer supplies the
+     scroll distance. */
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  z-index: var(--z-strip);
+}
+
+.strip {
+  position: relative;
+  display: flex;
+  height: 100%;
+  width: max-content;
+  /* Translated by the virtual-scroll scrub. */
+  will-change: transform;
+}
+
+/* Mobile / prefers-reduced-motion fallback: normal vertical document flow. */
+.viewport[data-layout='vertical'] {
+  height: auto;
+  overflow: visible;
+}
+
+.viewport[data-layout='vertical'] .strip {
+  flex-direction: column;
+  width: 100%;
+}

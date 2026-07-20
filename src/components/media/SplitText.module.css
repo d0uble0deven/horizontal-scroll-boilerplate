@@ -1,0 +1,11 @@
+.split {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 0.28em;
+}
+
+.word {
+  display: inline-block;
+  /* Future-proofing: word spans get transformed by scene timelines. */
+  will-change: transform, opacity;
+}

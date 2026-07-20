@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="thumb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f7dff"/>
+      <stop offset="1" stop-color="#9b5cff"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#thumb)"/>
+  <g opacity="0.6">
+    <rect x="40" y="40" width="560" height="24" rx="12" fill="#ffffff" opacity="0.7"/>
+    <rect x="40" y="90" width="380" height="16" rx="8" fill="#ffffff" opacity="0.45"/>
+    <rect x="40" y="130" width="460" height="16" rx="8" fill="#ffffff" opacity="0.45"/>
+    <rect x="40" y="190" width="250" height="150" rx="16" fill="#16161c" opacity="0.35"/>
+    <rect x="320" y="190" width="280" height="150" rx="16" fill="#16161c" opacity="0.2"/>
+  </g>
+  <text x="52" y="290" fill="#ffffff" font-family="Arial, sans-serif" font-weight="800" font-size="30" opacity="0.85">MEDIA PLACEHOLDER</text>
+</svg>

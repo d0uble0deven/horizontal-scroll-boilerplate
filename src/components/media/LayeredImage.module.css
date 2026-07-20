@@ -1,0 +1,21 @@
+.stack {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.coverLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.positionedLayer {
+  position: absolute;
+}
+
+.positionedLayer img {
+  width: 100%;
+}

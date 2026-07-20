@@ -1,0 +1,37 @@
+.scene {
+  position: relative;
+  width: var(--scene-width, 100vw);
+  height: 100%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: var(--scene-pad);
+  /* Horizontal mode: transparent — the global SceneBackground carries the
+     theme color and crossfades between scenes (like the reference). */
+  background: transparent;
+  color: var(--scene-text);
+  /* Visible slot bounds while the real composition is pending */
+  border-inline: 1px dashed rgb(245 245 247 / 18%);
+}
+
+.slotLabel {
+  align-self: flex-start;
+  padding: 4px 14px;
+  border-radius: var(--pill-radius);
+  border: 1px solid currentcolor;
+  font-family: var(--font-pixel);
+  font-size: var(--text-micro);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+:global([data-layout='vertical']) .scene {
+  width: 100%;
+  height: auto;
+  min-height: 100svh;
+  /* No GSAP crossfade in vertical mode — scenes paint their own theme. */
+  background: var(--scene-bg);
+}
